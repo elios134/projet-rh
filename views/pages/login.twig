@@ -1,0 +1,33 @@
+{% extends "../layouts/base.twig" %}
+{% block style %}
+	<link rel="stylesheet" href="/css/auth.css">
+{% endblock %}
+{% block main %}
+	<div class="auth-container">
+		<div class="auth-card">
+			<div class="auth-header">
+				<h1>Connexion</h1>
+				<p>Accédez à votre espace de gestion</p>
+			</div>
+			<form action="/login" method="POST">
+				<div>
+					<label for="siret">Siret</label>
+					<input type="text" id="siret" name="siret" placeholder="14 chiffres" maxlength="14" required>
+				</div>
+				<div>
+					<label for="password">Mot de passe</label>
+					<input type="password" id="password" name="password" placeholder="••••••••" required>
+				</div>
+				{% if error %}
+					<p class="error">{{ error }}</p>
+				{% endif %}
+				<button type="submit">Se connecter</button>
+			</form>
+			<div class="auth-footer">
+				<a href="/">Pas encore de compte ? S'inscrire</a>
+				<a href="/employes/login">Vous êtes un employé ? →</a>
+				<a href="/pwdForgot">Mot de passe oublié ?</a>
+			</div>
+		</div>
+	</div>
+{% endblock %}

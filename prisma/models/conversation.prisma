@@ -1,0 +1,12 @@
+model Conversation {
+    id        Int       @id @default(autoincrement())
+    createdAt DateTime  @default(now())
+    updatedAt DateTime  @updatedAt
+
+    employeId Int
+    employe   Employe   @relation(fields: [employeId], references: [id])
+    userId    Int
+    user      User      @relation(fields: [userId], references: [id])
+
+    messages  Message[]
+}

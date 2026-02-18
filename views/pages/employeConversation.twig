@@ -1,0 +1,38 @@
+{% extends "../layouts/base.twig" %}
+{% block style %}
+<link rel="stylesheet" href="/css/messages.css">
+{% endblock %}
+
+{% block main %}
+<main class="chat-container">
+    <div class="chat-header">
+        <a href="/employes/home" class="btn-back">← Retour</a>
+        <h2>Mon responsable</h2>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+        {% for message in conversation.messages %}
+            <div class="message {% if message.senderEmployeId %}message-right{% else %}message-left{% endif %}">
+                <div class="message-bubble">{{ message.content }}</div>
+                <div class="message-time">{{ message.createdAt|date("d/m à H:i") }}</div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="chat-form">
+        <input type="text" id="messageInput" placeholder="Votre message..." autocomplete="off">
+        <button id="sendBtn">Envoyer</button>
+    </div>
+</main>
+
+
+<script>
+    const CONVERSATION_ID   = {{ conversation.id }};
+    const SENDER_EMPLOYE_ID = {{ currentEmployeId }};
+    const SENDER_USER_ID    = null;
+</script>
+{% endblock %}
+
+{% block script %}
+    <script src="/script/socketChat.js"></script>
+{% endblock %}

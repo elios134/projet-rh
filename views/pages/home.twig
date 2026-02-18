@@ -1,0 +1,260 @@
+{% extends "../layouts/base.twig" %}
+{% block style %}
+	<link rel="stylesheet" href="/css/home.css">
+{% endblock %}
+{% block header %}
+
+	{% include "../partials/header.twig" %}
+{% endblock %}
+
+
+{% block main %}
+	<main class="dashboard">
+
+		{% if error %}
+			<p class="error">{{ error }}</p>
+		{% endif %}
+
+		<div class="director-header">
+			<div>
+				<h1>Bonjour,
+					{{ user.directorName}}
+				</h1>
+			</div>
+			<a href="/logout" class="btn-logout">Se déconnecter</a>
+		</div>
+
+		<section class="section-employes">
+			<div class="section-header">
+				<h2>Employés</h2>
+				<button id="btnAddEmploye">+ Ajouter un employé</button>
+			</div>
+
+			{% if employes is empty %}
+				<p class="empty">Aucun employé pour le moment.</p>
+			{% else %}
+				<table>
+					<thead>
+						<tr>
+							<th>Nom</th>
+							<th>Prénom</th>
+							<th>Mail</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						{% for employe in employes %}
+							<tr>
+								<td>{{ employe.lastName }}</td>
+								<td>{{ employe.firstName }}</td>
+								<td>{{ employe.mail }}</td>
+								<td class="actions">
+									<button class="btn-edit-employe" data-id="{{ employe.id }}" data-lastname="{{ employe.lastName }}" data-firstname="{{ employe.firstName }}" data-mail="{{ employe.mail }}">
+										Modifier
+									</button>
+									<form action="/employes/{{ employe.id }}/delete" method="POST">
+										<button class="btn-delete">
+											Supprimer</button>
+									</form>
+								</td>
+							</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			{% endif %}
+		</section>
+
+		{# ===== SECTION ORDINATEURS ===== #}
+		<section class="section-computers">
+			<div class="section-header">
+				<h2>Ordinateurs</h2>
+				<button id="btnAddComputer">+ Ajouter un ordinateur</button>
+			</div>
+
+			{% if computers is empty %}
+				<p class="empty">Aucun ordinateur pour le moment.</p>
+			{% else %}
+				<table>
+					<thead>
+						<tr>
+							<th>Statut</th>
+							<th>Adresse MAC</th>
+							<th>Employé assigné</th>
+							<th>Panne constatée</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						{% for computer in computers %}
+							<tr class="{% if computer.isBroken %}row-broken{% endif %}">
+								<td>
+									{% if computer.isBroken %}
+										<span class="pastille pastille-red" title="En panne"></span>
+									{% else %}
+										<span class="pastille pastille-green" title="Fonctionnel"></span>
+									{% endif %}
+								</td>
+								<td>{{ computer.macAddress }}</td>
+								<td>
+									{% if computer.employe %}
+										{{ computer.employe.firstName }}
+										{{ computer.employe.lastName }}
+									{% else %}
+										<em>Non assigné</em>
+									{% endif %}
+								</td>
+								<td>
+									{% if computer.isBroken and computer.brokenAt %}
+										<span class="broken-time">{{ computer.brokenAt|date("d/m/Y à H:i") }}</span>
+									{% else %}
+										<em>—</em>
+									{% endif %}
+								</td>
+								<td class="actions">
+									<button class="btn-assign-computer" data-id="{{ computer.id }}" data-mac="{{ computer.macAddress }}" data-employe="{{ computer.employeId }}">
+										Assigner
+									</button>
+									{% if computer.isBroken %}
+										<form action="/computers/{{ computer.id }}/fix" method="POST">
+											<button class="btn-fix">
+												Réparer</button>
+										</form>
+									{% endif %}
+									<form action="/computers/{{ computer.id }}/delete" method="POST">
+										<button class="btn-delete">
+											Supprimer</button>
+									</form>
+								</td>
+							</tr>
+						{% endfor %}
+					</tbody>
+				</table>
+			{% endif %}
+		</section>
+
+
+		{# ===== MODALE AJOUT/MODIFICATION EMPLOYÉ ===== #}
+		<div class="modale" id="modaleEmploye">
+			<div class="modale-content">
+				<h3 id="modaleEmployeTitle">Ajouter un employé</h3>
+				<form id="formEmploye" action="/employes/add" method="POST">
+					<div>
+						<label for="lastName">Nom *</label>
+						<input type="text" id="lastName" name="lastName" required>
+					</div>
+					<div>
+						<label for="firstName">Prénom *</label>
+						<input type="text" id="firstName" name="firstName" required>
+					</div>
+					<div>
+						<label for="employeMail">Mail *</label>
+						<input type="email" id="employeMail" name="mail" required>
+					</div>
+					<div>
+						<label for="employePassword">Mot de passe *</label>
+						<input type="password" id="employePassword" name="password" required>
+					</div>
+					<div class="modale-actions">
+						<button type="submit">Enregistrer</button>
+						<button type="button" class="btn-close-modale" data-target="modaleEmploye">Fermer</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		{# ===== MODALE AJOUT ORDINATEUR ===== #}
+		<div class="modale" id="modaleComputer">
+			<div class="modale-content">
+				<h3>Ajouter un ordinateur</h3>
+				<form action="/computers/add" method="POST">
+					<div>
+						<label for="macAddress">Adresse MAC *</label>
+						<input type="text" id="macAddress" name="macAddress" placeholder="XX:XX:XX:XX:XX:XX" required>
+					</div>
+					<div class="modale-actions">
+						<button type="submit">Enregistrer</button>
+						<button type="button" class="btn-close-modale" data-target="modaleComputer">Fermer</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		{# ===== MODALE ASSIGNATION EMPLOYÉ À ORDINATEUR ===== #}
+		<div class="modale" id="modaleAssign">
+			<div class="modale-content">
+				<h3>Assigner un employé</h3>
+				<form id="formAssign" action="" method="POST">
+					<div>
+						<label for="employeId">Employé disponible</label>
+						<select id="employeId" name="employeId">
+							<option value="">-- Aucun --</option>
+							{% for employe in availableEmployes %}
+								<option value="{{ employe.id }}">{{ employe.firstName }}
+									{{ employe.lastName }}</option>
+							{% endfor %}
+						</select>
+					</div>
+					<div class="modale-actions">
+						<button type="submit">Assigner</button>
+						<button type="button" class="btn-close-modale" data-target="modaleAssign">Fermer</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</main>
+
+	{# ===== BOUTON BULLE FLOTTANT ===== #}
+	<button class="chat-bubble-btn" id="btnOpenChat">
+		<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+			<path d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+		</svg>
+		{% set totalUnread = 0 %}
+		{% for conv in conversations %}
+			{% set totalUnread = totalUnread + conv.unreadCount %}
+		{% endfor %}
+		{% if totalUnread > 0 %}
+			<span class="chat-bubble-badge">{{ totalUnread }}</span>
+		{% endif %}
+	</button>
+
+	{# ===== FENÊTRE CHAT STYLE FACEBOOK ===== #}
+	<div class="chat-window" id="chatWindow">
+
+		<div class="chat-window-header">
+			<h3>Messagerie</h3>
+			<button class="chat-window-close" id="btnCloseChat">✕</button>
+		</div>
+
+		<div class="chat-window-body">
+			{% if conversations is empty %}
+				<p class="chat-window-empty">Aucune conversation pour le moment.</p>
+			{% else %}
+				{% for conv in conversations %}
+					<a href="/messages/{{ conv.id }}" class="chat-conv-item {% if conv.unreadCount > 0 %}unread{% endif %}">
+						<div class="chat-conv-avatar">
+							{{ conv.employe.firstName|slice(0,1) }}{{ conv.employe.lastName|slice(0,1) }}
+						</div>
+						<div class="chat-conv-info">
+							<div class="chat-conv-name">{{ conv.employe.firstName }}
+								{{ conv.employe.lastName }}</div>
+							<div class="chat-conv-preview">
+								{% if conv.messages is not empty %}
+									{{ conv.messages[0].content|slice(0,35) }}
+									{% if conv.messages[0].content|length > 35 %}...
+									{% endif %}
+								{% else %}
+									Démarrer la conversation
+								{% endif %}
+							</div>
+						</div>
+						{% if conv.unreadCount > 0 %}
+							<span class="chat-conv-badge">{{ conv.unreadCount }}</span>
+						{% endif %}
+					</a>
+				{% endfor %}
+			{% endif %}
+		</div>
+
+	</div>
+
+{% endblock %}

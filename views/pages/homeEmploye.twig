@@ -1,0 +1,119 @@
+{% extends "../layouts/base.twig" %}
+
+{% block style %}
+	<link rel="stylesheet" href="/css/homeEmploye.css">
+{% endblock %}
+
+
+{% block main %}
+	<main class="dashboard">
+
+		<div class="employe-header">
+			<div>
+				<h1>Bonjour,
+					{{ employe.firstName }}
+					{{ employe.lastName }}</h1>
+				<p class="text-muted">Bienvenue sur votre espace personnel</p>
+			</div>
+			<a href="/employes/logout" class="btn-logout">Se déconnecter</a>
+		</div>
+
+		<div class="employe-grid">
+
+			<section class="employe-card">
+				<h2>Mes informations</h2>
+				<div class="info-list">
+					<div class="info-item">
+						<span class="info-label">Nom</span>
+						<span class="info-value">{{ employe.lastName }}</span>
+					</div>
+					<div class="info-item">
+						<span class="info-label">Prénom</span>
+						<span class="info-value">{{ employe.firstName }}</span>
+					</div>
+					<div class="info-item">
+						<span class="info-label">Email</span>
+						<span class="info-value">{{ employe.mail }}</span>
+					</div>
+					{% if employe.age %}
+						<div class="info-item">
+							<span class="info-label">Âge</span>
+							<span class="info-value">{{ employe.age }}
+								ans</span>
+						</div>
+					{% endif %}
+					{% if employe.gender %}
+						<div class="info-item">
+							<span class="info-label">Genre</span>
+							<span class="info-value">{{ employe.gender }}</span>
+						</div>
+					{% endif %}
+				</div>
+			</section>
+
+			<section class="employe-card">
+				<h2>Mon ordinateur</h2>
+				{% if employe.computer %}
+					{% if employe.computer.isBroken %}
+						<div class="computer-assigned computer-broken">
+						{% else %}
+							<div class="computer-assigned">
+							{% endif %}
+							<div class="computer-icon">🖥️</div>
+							<div class="computer-info">
+								<p class="computer-label">Adresse MAC</p>
+								<p class="computer-mac">{{ employe.computer.macAddress }}</p>
+								{% if employe.computer.isBroken %}
+									<p class="computer-status broken">⚠️ En panne</p>
+								{% else %}
+									<p class="computer-status ok">✅ Fonctionnel</p>
+								{% endif %}
+							</div>
+						</div>
+
+						{% if not employe.computer.isBroken %}
+							<form action="/computers/report-broken" method="POST" class="form-broken">
+								<button type="submit" class="btn-report-broken">🔴 Déclarer en panne</button>
+							</form>
+						{% else %}
+							<p class="broken-info">Panne déclarée, votre responsable a été informé.</p>
+						{% endif %}
+
+					{% else %}
+						<div class="computer-none">
+							<p>Aucun ordinateur assigné pour le moment.</p>
+						</div>
+					{% endif %}
+				</section>
+
+			</div>
+
+		</main>
+		<button class="chat-bubble-btn" id="btnOpenChat">
+			<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+				<path d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+			</svg>
+		</button>
+
+		{# ===== FENÊTRE CHAT STYLE FACEBOOK (employé) ===== #}
+		<div class="chat-window" id="chatWindow">
+
+			<div class="chat-window-header">
+				<h3>Mon responsable</h3>
+				<button class="chat-window-close" id="btnCloseChat">✕</button>
+			</div>
+
+			<div class="chat-window-body">
+				<a href="/employes/messages" class="chat-conv-item">
+					<div class="chat-conv-avatar">RH</div>
+					<div class="chat-conv-info">
+						<div class="chat-conv-name">Mon responsable</div>
+						<div class="chat-conv-preview">Ouvrir la conversation →</div>
+					</div>
+				</a>
+			</div>
+
+		</div>
+
+
+	{% endblock %}

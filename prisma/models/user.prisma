@@ -1,0 +1,15 @@
+model User {
+  id               Int        @id @default(autoincrement())
+  socialReason     String     @db.VarChar(50)
+  siret            String     @unique @db.VarChar(14)
+  mail             String     @db.VarChar(50)
+  password         String
+  directorName     String?    @db.VarChar(50)
+  resetToken       String?
+  resetTokenExpiry DateTime?
+  employes         Employe[]
+  computers        Computer[]
+
+  conversations Conversation[]
+  sentMessages  Message[]      @relation("SentMessages")
+}

@@ -1,0 +1,14 @@
+model Employe {
+  id            Int            @id @default(autoincrement())
+  lastName      String         @db.VarChar(50)
+  firstName     String         @db.VarChar(50)
+  mail          String         @db.VarChar(50)
+  password      String
+  age           Int?
+  gender        String?        @db.VarChar(10)
+  userId        Int
+  user          User           @relation(fields: [userId], references: [id])
+  computer      Computer?
+  conversations Conversation[]
+  sentMessages  Message[]      @relation("SentMessages")
+}

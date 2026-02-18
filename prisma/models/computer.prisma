@@ -1,0 +1,10 @@
+model Computer {
+  id         Int       @id @default(autoincrement())
+  macAddress String    @unique @db.VarChar(17)
+  isBroken   Boolean   @default(false)
+  brokenAt   DateTime?
+  userId     Int
+  user       User      @relation(fields: [userId], references: [id])
+  employeId  Int?      @unique
+  employe    Employe?  @relation(fields: [employeId], references: [id])
+}
