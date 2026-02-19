@@ -12,4 +12,6 @@ model User {
 
   conversations Conversation[]
   sentMessages  Message[]      @relation("SentMessages")
+
+  absences Absence[]
 }

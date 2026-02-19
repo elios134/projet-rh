@@ -8,10 +8,12 @@ import { computerRouter } from "./routes/computerRouter.js"
 import { messageRouter } from "./routes/messageRouter.js"
 import { initWebSocket } from "./services/websocket.js"
 import session from "express-session"
+import { absenceRouter } from "./routes/absenceRouter.js"
 
 const app = express()
 const httpServer = createServer(app)
 
+app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 app.use(express.static("./public"))
 app.use(session({
@@ -26,6 +28,7 @@ app.use(homeRouter)
 app.use("/employes", employeRouter)
 app.use("/computers", computerRouter)
 app.use(messageRouter)
+app.use(absenceRouter)
 
 // WebSocket
 initWebSocket(httpServer)

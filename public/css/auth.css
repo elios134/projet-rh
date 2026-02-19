@@ -14,87 +14,83 @@
     width: 100%;
     max-width: 460px;
     box-shadow: var(--shadow);
-    animation: fadeUp 0.4s ease both;
+    animation: fadeUp .4s ease both;
 }
 
-.auth-header {
-    text-align: center;
-    margin-bottom: 2rem;
-}
-
+/* En-tête (login, loginEmploye, register) */
+.auth-header { text-align: center; margin-bottom: 2rem; }
 .auth-header h1 {
     font-family: 'Syne', sans-serif;
     font-size: 1.6rem;
     font-weight: 800;
     color: var(--text);
-    margin-bottom: 0.4rem;
+    margin-bottom: .4rem;
+}
+.auth-header p { color: var(--text-muted); font-size: .9rem; }
+
+/* Titre direct sans .auth-header (pwdForgot, resetPassword) */
+.auth-card > h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 1.5rem;
 }
 
-.auth-header p {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-}
-
-/* Champs */
+/* Groupes de champs */
 .auth-card form > div {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: .4rem;
     margin-bottom: 1.25rem;
 }
+
+/* resetPassword — champ sans wrapper div */
+.auth-card form > label { display: block; margin-bottom: .4rem; }
 
 /* Bouton submit */
 .auth-card form button[type="submit"] {
     background: var(--accent);
     color: #fff;
     width: 100%;
-    padding: 0.8rem;
-    font-size: 0.95rem;
-    margin-top: 0.5rem;
+    padding: .8rem;
+    font-size: .95rem;
+    margin-top: .5rem;
     box-shadow: var(--shadow-accent);
-    border-radius: var(--radius-sm);
 }
-
 .auth-card form button[type="submit"]:hover {
     background: var(--accent-hover);
     transform: translateY(-1px);
-    box-shadow: 0 6px 28px rgba(79, 138, 255, 0.3);
+    box-shadow: 0 6px 28px rgba(79,138,255,.30);
 }
 
-/* Footer */
+/* Liens en bas de carte */
 .auth-footer {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: .5rem;
     text-align: center;
     margin-top: 1.5rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--border);
 }
-
 .auth-footer a {
     color: var(--text-muted);
     text-decoration: none;
-    font-size: 0.875rem;
+    font-size: .875rem;
     transition: color var(--transition);
 }
+.auth-footer a:hover { color: var(--accent); }
 
-.auth-footer a:hover {
-    color: var(--accent);
-}
-
+/* Champ optionnel — register */
 .optional {
     color: var(--text-muted);
-    font-size: 0.75rem;
+    font-size: .75rem;
     text-transform: none;
     font-weight: 400;
 }
 
 @media (max-width: 768px) {
-    .auth-card {
-        padding: 1.75rem;
-    }
-    .auth-container {
-        padding: 1rem;
-    }
+    .auth-card      { padding: 1.75rem; }
+    .auth-container { padding: 1rem; }
 }

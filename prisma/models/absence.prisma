@@ -1,0 +1,13 @@
+model Absence {
+    id        Int      @id @default(autoincrement())
+    type      String   // "CONGE" | "TELETRAVAIL"
+    statut    String   @default("EN_ATTENTE") // "EN_ATTENTE" | "APPROUVE" | "REFUSE"
+    dateDebut DateTime
+    dateFin   DateTime
+    createdAt DateTime @default(now())
+
+    employeId Int
+    employe   Employe  @relation(fields: [employeId], references: [id])
+    userId    Int
+    user      User     @relation(fields: [userId], references: [id])
+}

@@ -1,0 +1,100 @@
+{% extends "../layouts/base.twig" %}
+{% block style %}
+	<link rel="stylesheet" href="/css/calendrier.css">
+	<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+{% endblock %}
+{% block header %}
+<div class="employe-header">
+	<div>
+		<h1>Mon calendrier</h1>
+		<p class="text-muted">Gérez vos absences et votre télétravail</p>
+	</div>
+	<button type="button" id="btnNouvelleAbsence">+ Nouvelle demande</button>
+	<a href="/employes/home" class="btn-back">← Retour</a>
+</div>
+
+{% endblock %}
+
+
+{% block main %}
+	<main class="dashboard">
+
+
+		<div class="calendrier-legende">
+			<span class="legende-item">
+				<span class="legende-dot" style="background:#f0a500"></span>En attente</span>
+			<span class="legende-item">
+				<span class="legende-dot" style="background:#4f8aff"></span>Congé approuvé</span>
+			<span class="legende-item">
+				<span class="legende-dot" style="background:#3dd68c"></span>Télétravail approuvé</span>
+			<span class="legende-item">
+				<span class="legende-dot" style="background:#ff4f6b"></span>Refusé</span>
+		</div>
+
+
+		<div class="calendrier-wrapper">
+			<div id="calendrier"></div>
+		</div>
+
+
+		<div class="modale" id="modaleNouvelleAbsence">
+			<div class="modale-content">
+				<h3>Nouvelle demande</h3>
+				<div>
+					<label>Type</label>
+					<select id="absenceType">
+						<option value="CONGE">Congé payé</option>
+						<option value="TELETRAVAIL">Télétravail</option>
+					</select>
+				</div>
+				<div>
+					<label>Date de début</label>
+					<input type="date" id="absenceDebut">
+				</div>
+				<div>
+					<label>Date de fin</label>
+					<input type="date" id="absenceFin">
+				</div>
+				<div class="modale-actions">
+					<button type="button" id="btnSoumettreAbsence">Soumettre</button>
+					<button type="button" class="btn-close-modale" data-target="modaleNouvelleAbsence">Annuler</button>
+				</div>
+			</div>
+		</div>
+
+
+		<div class="modale" id="modaleDetailAbsence">
+			<div class="modale-content">
+				<h3>Détail de ma demande</h3>
+				<div class="info-absence">
+					<p>
+						<span class="info-label">Type</span>
+						<span id="detailType"></span>
+					</p>
+					<p>
+						<span class="info-label">Statut</span>
+						<span id="detailStatut"></span>
+					</p>
+					<p>
+						<span class="info-label">Du</span>
+						<span id="detailDebut"></span>
+					</p>
+					<p>
+						<span class="info-label">Au</span>
+						<span id="detailFin"></span>
+					</p>
+				</div>
+				<div class="modale-actions" id="detailActions">
+					<button type="button" class="btn-delete" id="btnSupprimerDemande">Annuler la demande</button>
+					<button type="button" class="btn-close-modale" data-target="modaleDetailAbsence">Fermer</button>
+				</div>
+			</div>
+		</div>
+	</main>
+{% endblock %}
+
+{% block script %}
+	<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/locales/fr.global.min.js"></script>
+	<script src="/script/calendrierEmploye.js"></script>
+{% endblock %}

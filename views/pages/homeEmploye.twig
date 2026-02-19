@@ -3,20 +3,22 @@
 {% block style %}
 	<link rel="stylesheet" href="/css/homeEmploye.css">
 {% endblock %}
-
+{% block header %}
+	<div class="employe-header">
+		<div>
+			<h1>Bonjour,
+				{{ employe.firstName }}
+				{{ employe.lastName }}</h1>
+			<p class="text-muted">Bienvenue sur votre espace personnel</p>
+		</div>
+		<a href="/employes/calendrier">Mon calendrier</a>
+		<a href="/employes/logout" class="btn-logout">Se déconnecter</a>
+	</div>
+{% endblock %}
 
 {% block main %}
 	<main class="dashboard">
 
-		<div class="employe-header">
-			<div>
-				<h1>Bonjour,
-					{{ employe.firstName }}
-					{{ employe.lastName }}</h1>
-				<p class="text-muted">Bienvenue sur votre espace personnel</p>
-			</div>
-			<a href="/employes/logout" class="btn-logout">Se déconnecter</a>
-		</div>
 
 		<div class="employe-grid">
 

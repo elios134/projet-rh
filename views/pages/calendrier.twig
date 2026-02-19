@@ -1,0 +1,79 @@
+{% extends "../layouts/base.twig" %}
+{% block style %}
+	<link rel="stylesheet" href="/css/calendrier.css">
+	<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+{% endblock %}
+{% block header %}
+
+	<div class="director-header">
+		<div>
+			<h1>Calendrier</h1>
+			<p class="text-muted">Gérez les absences de vos employés</p>
+		</div>
+		<a href="/home" class="btn-back">← Retour</a>
+	</div>
+{% endblock %}
+
+
+{% block main %}
+	<main class="dashboard">
+
+
+		<div class="calendrier-legende">
+			<span class="legende-item">
+				<span class="legende-dot" style="background:#f0a500"></span>En attente</span>
+			<span class="legende-item">
+				<span class="legende-dot" style="background:#4f8aff"></span>Congé approuvé</span>
+			<span class="legende-item">
+				<span class="legende-dot" style="background:#3dd68c"></span>Télétravail approuvé</span>
+			<span class="legende-item">
+				<span class="legende-dot" style="background:#ff4f6b"></span>Refusé</span>
+		</div>
+
+
+		<div class="calendrier-wrapper">
+			<div id="calendrier"></div>
+		</div>
+
+
+		<div class="modale" id="modaleAbsence">
+			<div class="modale-content">
+				<h3 id="modaleAbsenceTitre">Détail de l'absence</h3>
+				<div class="info-absence">
+					<p>
+						<span class="info-label">Employé</span>
+						<span id="absenceEmploye"></span>
+					</p>
+					<p>
+						<span class="info-label">Type</span>
+						<span id="absenceType"></span>
+					</p>
+					<p>
+						<span class="info-label">Statut</span>
+						<span id="absenceStatut"></span>
+					</p>
+					<p>
+						<span class="info-label">Du</span>
+						<span id="absenceDebut"></span>
+					</p>
+					<p>
+						<span class="info-label">Au</span>
+						<span id="absenceFin"></span>
+					</p>
+				</div>
+				<div class="modale-actions" id="modaleAbsenceActions">
+					<button type="button" class="btn-approuver" id="btnApprouver">Approuver</button>
+					<button type="button" class="btn-refuser" id="btnRefuser">Refuser</button>
+					<button type="button" class="btn-delete" id="btnSupprimerAbsence">Supprimer</button>
+					<button type="button" class="btn-close-modale" data-target="modaleAbsence">Fermer</button>
+				</div>
+			</div>
+		</div>
+	</main>
+{% endblock %}
+
+{% block script %}
+	<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/locales/fr.global.min.js"></script>
+	<script src="/script/calendrier.js"></script>
+{% endblock %}

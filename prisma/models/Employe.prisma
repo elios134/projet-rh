@@ -11,4 +11,5 @@ model Employe {
   computer      Computer?
   conversations Conversation[]
   sentMessages  Message[]      @relation("SentMessages")
+  absences Absence[]
 }
